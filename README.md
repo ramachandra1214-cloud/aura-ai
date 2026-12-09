@@ -21,6 +21,19 @@ No PC needed. No root needed.
 
 </div>
 
+## AURA 3.0 prerelease
+
+The first verified AURA build is published at
+**[github.com/ramachandra1214-cloud/aura-ai/releases/tag/v3.0](https://github.com/ramachandra1214-cloud/aura-ai/releases/tag/v3.0)**.
+
+| Asset | Package | SHA-256 |
+| --- | --- | --- |
+| [AURA-3.0-debug.apk](https://github.com/ramachandra1214-cloud/aura-ai/releases/download/v3.0/AURA-3.0-debug.apk) | `com.aether.app.debug` | `43eedc94dbd8bf0b964fa336b6832268fad2c2dd5d496372013bdd5752db3d15` |
+| [AURA-3.0-release-testkey.apk](https://github.com/ramachandra1214-cloud/aura-ai/releases/download/v3.0/AURA-3.0-release-testkey.apk) | `com.aether.app` | `0a1cb436a48fbcc0b4760ea5d1aed3d60bcd5e8e7191f4908120637256f2426e` |
+| [SHA256SUMS.txt](https://github.com/ramachandra1214-cloud/aura-ai/releases/download/v3.0/SHA256SUMS.txt) | checksums | — |
+
+**The release APK is signed with the Android Debug certificate and is for testing and sideloading only.** It is not Play-ready. No Android device or emulator was attached during the build, so install and runtime behaviour are not yet device-tested.
+
 ## About
 
 Aether is a native Android app, written in Kotlin with Jetpack Compose, for working on real code projects from your phone. The agent reads and edits files, runs commands in a real Linux toolchain (bash, git, python, node), pushes to GitHub, drives a browser, and shows every step in a chat you can inspect.

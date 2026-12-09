@@ -77,6 +77,16 @@ Result: **BUILD SUCCESSFUL in 15m 26s** (50 actionable tasks: 39 executed,
 All four ABIs were built: arm64-v8a and x86_64 contain llama.cpp, ggml and
 MTMD; armeabi-v7a and x86 use the unavailable stubs, as designed.
 
+## Published prerelease
+
+- Release: https://github.com/ramachandra1214-cloud/aura-ai/releases/tag/v3.0
+- Debug asset: https://github.com/ramachandra1214-cloud/aura-ai/releases/download/v3.0/AURA-3.0-debug.apk
+- Release asset: https://github.com/ramachandra1214-cloud/aura-ai/releases/download/v3.0/AURA-3.0-release-testkey.apk
+- Checksums: https://github.com/ramachandra1214-cloud/aura-ai/releases/download/v3.0/SHA256SUMS.txt
+
+GitHub reports the same SHA-256 digests as the local files. The release is
+marked as a prerelease and the release APK is signed with the debug key.
+
 ## Artifacts
 
 ### Debug APK (installable alongside a release build)

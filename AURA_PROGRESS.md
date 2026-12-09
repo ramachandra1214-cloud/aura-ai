@@ -46,7 +46,22 @@ The required capabilities already have concrete implementations:
 The next audit step is to verify these paths with tests and builds rather than
 reimplement them.
 
+### Unit tests and fixes
+
+- Ran `:app:testDebugUnitTest`: 2,597 tests, 5 failures, 0 errors.
+- Fixed the stale update-repository assertion in `UpdateInstallPolicyTest`.
+- Moved unit-test temp files out of the checkout (they made `git rev-parse`
+  find the AURA repository), fixing three ambient-git tests.
+- Fixed a real `walk` bug: ignore rules were applied to absolute ancestor
+  paths in Full access, so a walked folder under `build` or `.gradle` returned
+  no files. Both `FileFs.walk` and `UnboundedFileFs.walk` now relativize
+  against the walked directory.
+- Re-ran the full suite: **2,597 tests, 0 failures, 0 errors**.
+- Rebuilt the debug APK: 152,657,523 bytes, SHA-256
+  `ac3c47a0db902ad783af3d7bf23ca3904c08c8904f9e88103960b238d308db80`,
+  v2 debug signature verified.
+
 ### Next actions
 
-1. Run the unit tests and triage failures.
-2. Continue the feature audit and fix verified defects.
+1. Continue the feature audit and fix verified defects.
+2. Add regression coverage for the workspace-walk fix.

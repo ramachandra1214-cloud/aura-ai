@@ -96,10 +96,12 @@ android {
         // Many unit tests create their fixtures under System.getProperty("java.io.tmpdir").
         // On Android the JVM default is /data/data/com.termux/files/usr/tmp, which
         // does not exist, so hundreds of tests failed with NoSuchFileException.
-        // Point the test JVM at a directory Gradle creates and can write.
-        val unitTestTmp = file("build/tmp").absolutePath
+        // The directory must also sit outside the checkout: git-based tests assert
+        // that a fresh temp folder is not inside a repository, and a path under
+        // <project>/build made `git rev-parse` find this checkout instead.
+        val unitTestTmp = File(gradle.gradleUserHomeDir, "aether-unit-tests").apply { mkdirs() }
         unitTests.all {
-            it.systemProperty("java.io.tmpdir", unitTestTmp)
+            it.systemProperty("java.io.tmpdir", unitTestTmp.absolutePath)
         }
     }
 

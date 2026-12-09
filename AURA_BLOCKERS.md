@@ -15,5 +15,8 @@
 | --- | --- | --- |
 | No physical Android device or emulator attached | Cannot install or runtime-test the APK | Build and static verification only until a device is available |
 | GitHub OAuth `GITHUB_CLIENT_ID` not configured | Device-flow sign-in is unavailable; token sign-in still works | Build without the client id; no secret is embedded |
+| `GITHUB_TOKEN` has read-only access | `git push` to `aura-dev` returns 403; the GitHub API returns "Resource not accessible by integration" | Work is committed locally on `aura-dev`. Grant the token Contents: write (or push the branch from an authorized account) to publish. |
 
-No credential or account access is currently required from the user.
+The only user action currently needed is granting the GitHub token write access
+so the `aura-dev` branch can be pushed. All build and test work continues
+locally without it.

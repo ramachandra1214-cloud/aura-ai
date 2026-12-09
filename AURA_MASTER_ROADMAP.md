@@ -18,10 +18,11 @@ reliability, not by greenfield feature work.
 
 ## Priority 2 — Stability and core correctness
 
-- [ ] Run `:app:testDebugUnitTest`; record pass/fail counts.
-- [ ] Fix the four known ambient-git-directory test failures called out in
+- [x] Run `:app:testDebugUnitTest`; record pass/fail counts (2,597/2,597).
+- [x] Fix the four known ambient-git-directory test failures called out in
       `.github/workflows/ci.yml` without changing app behaviour.
-- [ ] Triage any other unit-test failures.
+- [x] Triage any other unit-test failures (found and fixed one real
+      workspace-walk bug).
 - [ ] Smoke-check the debug APK manifest (permissions, services, assistant
       role, backup rules).
 

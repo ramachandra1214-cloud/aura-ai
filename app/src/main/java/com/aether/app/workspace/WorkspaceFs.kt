@@ -112,13 +112,18 @@ class FileFs(private val root: File) : WorkspaceFs {
         if (!node.exists) throw ToolFailure("Path does not exist: $path")
         if (node.isFile) return sequenceOf(node)
         val rootPath = root.canonicalFile.toPath()
-        return (node as FileFsNode).file.walkTopDown()
+        val walkRootFile = (node as FileFsNode).file
+        val walkRoot = walkRootFile.canonicalFile.toPath()
+        return walkRootFile.walkTopDown()
             .onEnter { dir -> !WorkspaceIgnore.shouldSkipEnter(path, dir.name) }
             .asSequence()
             .map { FileFsNode(it, rootPath) }
-            // An entry the app cannot even stat (system folders in Full access) is left out
-            // instead of aborting the whole search.
-            .filter { n -> runCatching { !n.isFile || !WorkspaceIgnore.shouldSkip(n.relPath, path) }.getOrDefault(false) }
+            // Ignore rules apply below the walked directory, not to ancestors
+            // above it: a walk that starts inside an ignored directory (or
+            // outside the workspace in Full access) must still return its files.
+            .filter { n -> runCatching {
+                !n.isFile || !WorkspaceIgnore.shouldSkip(walkRoot.relativize(n.file.canonicalFile.toPath()).toString())
+            }.getOrDefault(false) }
     }
 }
 
@@ -297,13 +302,18 @@ class UnboundedFileFs(root: File) : WorkspaceFs {
         val file = gated(path)
         if (!file.exists()) throw ToolFailure("Path does not exist: $path")
         if (file.isFile) return sequenceOf(FileFsNode(file, rootPath))
+        val walkRoot = file.canonicalFile.toPath()
         return file.walkTopDown()
             .onEnter { dir -> !WorkspaceIgnore.shouldSkipEnter(path, dir.name) }
             .asSequence()
             .map { f -> FileFsNode(f, rootPath) }
-            // An entry the app cannot even stat (system folders in Full access) is left out
-            // instead of aborting the whole search.
-            .filter { n -> runCatching { !n.isFile || !WorkspaceIgnore.shouldSkip(n.relPath, path) }.getOrDefault(false) }
+            // Ignore rules apply below the walked directory, not to ancestors
+            // above it: a walk that starts outside the workspace (Full access)
+            // must not be filtered by names such as "build" or ".gradle" in
+            // the absolute path leading to it.
+            .filter { n -> runCatching {
+                !n.isFile || !WorkspaceIgnore.shouldSkip(walkRoot.relativize(n.file.canonicalFile.toPath()).toString())
+            }.getOrDefault(false) }
     }
 }
 

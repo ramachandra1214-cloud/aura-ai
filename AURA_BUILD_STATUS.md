@@ -82,13 +82,17 @@ MTMD; armeabi-v7a and x86 use the unavailable stubs, as designed.
 | Field | Value |
 | --- | --- |
 | Path | `app/build/outputs/apk/debug/app-debug.apk` |
-| Size | 152,139,903 bytes (145.1 MiB) |
-| SHA-256 | `b1882f598ecb37156aa8eb101de0afb27021ce008a78cb42f390ccd687de1a9c` |
+| Size | 152,657,523 bytes (145.6 MiB) — final build after the unit-test fixes |
+| SHA-256 | `ac3c47a0db902ad783af3d7bf23ca3904c08c8904f9e88103960b238d308db80` |
 | Package | `com.aether.app.debug` |
 | Version | 3.0 (versionCode 42) |
 | minSdk / targetSdk | 26 / 36 |
 | compileSdk | 37 |
 | Signature | APK Signature Scheme v2, Android Debug certificate |
+
+The first successful build (before the workspace-walk fix) was 152,139,903
+bytes with SHA-256 `b1882f598ecb37156aa8eb101de0afb27021ce008a78cb42f390ccd687de1a9c`.
+The current artifact above was rebuilt after the code change and re-verified.
 
 Verification performed with `aapt2 dump badging`, `apkanalyzer apk summary`,
 `apkanalyzer apk file-size`, `apksigner verify --print-certs --verbose` and

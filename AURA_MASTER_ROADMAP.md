@@ -65,4 +65,4 @@ reliability, not by greenfield feature work.
   pairing, update installation and process-death resumption.
 - Triage the 2,510 Android lint errors recorded in `AURA_FEATURE_AUDIT.md`;
   most are a new Compose resource-read rule and `NewApi` false positives.
-- Publish the local commits once the GitHub token has write access.
+- ~~Publish the local commits.~~ Done: `origin/aura` is at `e9483430`.

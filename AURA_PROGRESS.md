@@ -80,4 +80,4 @@ reimplement them.
 
 1. Device or emulator verification of install, assistant role, wireless ADB
    pairing, update installation and process-death resumption.
-2. Publish the local commits once the GitHub token has write access.
+2. ~~Publish the local commits.~~ Done: `origin/aura` is at `e9483430`.

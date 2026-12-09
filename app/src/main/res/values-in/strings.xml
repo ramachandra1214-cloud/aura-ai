@@ -1008,7 +1008,7 @@
     <string name="auto_compact_title">Padatkan otomatis pada</string>
     <string name="auto_compact_automatic">Otomatis (80% konteks)</string>
     <string name="auto_compact_description">Atur kapan Code meringkas konteks lama dan melanjutkan pekerjaan.</string>
-    <string name="auto_compact_detail">Bawaan untuk obrolan Code. Memakai perkiraan token konteks. Masukkan 250K, 258K, 350K, 1M, 1 million, atau jumlah token persis. Gunakan auto untuk 80% batas konteks. Memadatkan di antara permintaan; ruang untuk balasan tetap disisakan. /autocompact menimpa ini untuk satu obrolan.</string>
+    <string name="auto_compact_detail">Bawaan untuk obrolan Code. Memakai perkiraan token konteks. Masukkan 250K, 258K, 350K, 1M, 1 million, atau jumlah token persis. Gunakan auto untuk 80 persen batas konteks. Memadatkan di antara permintaan; ruang untuk balasan tetap disisakan. /autocompact menimpa ini untuk satu obrolan.</string>
     <string name="auto_compact_input_label">Token atau auto</string>
     <string name="auto_compact_invalid">Masukkan minimal 1.024 token, seperti 258K, 350K, atau 1M, atau gunakan auto untuk 80%.</string>
     <string name="auto_compact_slash_hint">Atur ambang obrolan ini, misalnya /autocompact 350K</string>

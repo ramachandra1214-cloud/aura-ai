@@ -77,24 +77,46 @@ Result: **BUILD SUCCESSFUL in 15m 26s** (50 actionable tasks: 39 executed,
 All four ABIs were built: arm64-v8a and x86_64 contain llama.cpp, ggml and
 MTMD; armeabi-v7a and x86 use the unavailable stubs, as designed.
 
-## Artifact
+## Artifacts
+
+### Debug APK (installable alongside a release build)
 
 | Field | Value |
 | --- | --- |
 | Path | `app/build/outputs/apk/debug/app-debug.apk` |
-| Size | 152,657,523 bytes (145.6 MiB) — final build after the unit-test fixes |
-| SHA-256 | `ac3c47a0db902ad783af3d7bf23ca3904c08c8904f9e88103960b238d308db80` |
+| Size | 164,403,605 bytes (156.8 MiB) |
+| SHA-256 | `43eedc94dbd8bf0b964fa336b6832268fad2c2dd5d496372013bdd5752db3d15` |
 | Package | `com.aether.app.debug` |
 | Version | 3.0 (versionCode 42) |
 | minSdk / targetSdk | 26 / 36 |
 | compileSdk | 37 |
 | Signature | APK Signature Scheme v2, Android Debug certificate |
+| Alignment | `zipalign -c 4` passes |
 
-The first successful build (before the workspace-walk fix) was 152,139,903
-bytes with SHA-256 `b1882f598ecb37156aa8eb101de0afb27021ce008a78cb42f390ccd687de1a9c`.
-The current artifact above was rebuilt after the code change and re-verified.
+### Release APK (R8 minified, signed with the debug key for local alpha use)
+
+| Field | Value |
+| --- | --- |
+| Path | `app/build/outputs/apk/release/app-release.apk` |
+| Size | 113,021,358 bytes (107.8 MiB) |
+| SHA-256 | `0a1cb436a48fbcc0b4760ea5d1aed3d60bcd5e8e7191f4908120637256f2426e` |
+| Package | `com.aether.app` |
+| Version | 3.0 (versionCode 42) |
+| minSdk / targetSdk | 26 / 36 |
+| compileSdk | 37 |
+| Signature | APK Signature Scheme v2, Android Debug certificate |
+| Alignment | `zipalign -c 4` passes |
+
+`assembleRelease` completed in 20m 34s after building the RelWithDebInfo native
+libraries for all four ABIs and running R8. The release APK is not Play-ready
+because it uses the debug signing key; that is the checked-in local-alpha
+configuration.
+
+Earlier builds during this session were 152,139,903 bytes
+(`b1882f59...`) and 152,657,523 bytes (`ac3c47a0...`). They were replaced after
+the workspace-walk fix and the lint-driven string fixes.
 
 Verification performed with `aapt2 dump badging`, `apkanalyzer apk summary`,
-`apkanalyzer apk file-size`, `apksigner verify --print-certs --verbose` and
-`unzip -l` (native libraries present for all four ABIs).
+`apkanalyzer apk file-size`, `apksigner verify --print-certs`, `zipalign -c 4`
+and `unzip -l` (44 native libraries, present for all four ABIs).
 

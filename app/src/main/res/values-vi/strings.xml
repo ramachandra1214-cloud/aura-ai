@@ -1008,7 +1008,7 @@
     <string name="auto_compact_title">Tự nén tại</string>
     <string name="auto_compact_automatic">Tự động (80% ngữ cảnh)</string>
     <string name="auto_compact_description">Đặt thời điểm Code tóm tắt ngữ cảnh cũ và tiếp tục làm việc.</string>
-    <string name="auto_compact_detail">Mặc định cho trò chuyện Code. Dùng token ngữ cảnh ước tính. Nhập 250K, 258K, 350K, 1M, 1 million hoặc số token chính xác. Dùng auto cho 80% giới hạn ngữ cảnh. Nén giữa các yêu cầu và chừa chỗ cho câu trả lời. /autocompact ghi đè thiết lập này cho một cuộc trò chuyện.</string>
+    <string name="auto_compact_detail">Mặc định cho trò chuyện Code. Dùng token ngữ cảnh ước tính. Nhập 250K, 258K, 350K, 1M, 1 million hoặc số token chính xác. Dùng auto cho 80 phần trăm giới hạn ngữ cảnh. Nén giữa các yêu cầu và chừa chỗ cho câu trả lời. /autocompact ghi đè thiết lập này cho một cuộc trò chuyện.</string>
     <string name="auto_compact_input_label">Token hoặc auto</string>
     <string name="auto_compact_invalid">Nhập ít nhất 1.024 token, chẳng hạn 258K, 350K hoặc 1M, hoặc dùng auto cho 80%.</string>
     <string name="auto_compact_slash_hint">Đặt ngưỡng cho cuộc trò chuyện này, ví dụ /autocompact 350K</string>

@@ -7,9 +7,9 @@ Command: `./gradlew :app:testDebugUnitTest --no-daemon --console=plain`
 | Run | Tests | Failures | Errors | Skipped |
 | --- | --- | --- | --- | --- |
 | Before fixes | 2,597 | 5 | 0 | 0 |
-| After fixes | 2,597 | 0 | 0 | 0 |
+| After fixes | 2,598 | 0 | 0 | 0 |
 
-370 test classes. Full report: `app/build/reports/tests/testDebugUnitTest`.
+370 test classes plus the new workspace-walk regression test. Full report: `app/build/reports/tests/testDebugUnitTest`.
 
 ### Failures and fixes
 

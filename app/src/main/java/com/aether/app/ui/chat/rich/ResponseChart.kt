@@ -58,7 +58,7 @@ internal fun ResponseChart(chart: RichResponse.Node.Chart, onFollowUp: ((RichRes
             }, label = { Text(item.name, color = palette[index]) }) }
         }
         Canvas(Modifier.fillMaxWidth().height(170.dp).semantics {
-            contentDescription = ui.getString(R.string.ui_values_use_show_data_for_all_values, chart.title, end - start + 1)
+            contentDescription = ui.getString(R.string.ui_values_use_show_data_for_all_values, chart.title, (end - start + 1).toString())
         }.pointerInput(chart, start, end, visible) { detectTapGestures { tap ->
             selected = (start + ((tap.x / size.width.coerceAtLeast(1)) * (end - start + 1)).toInt()).coerceIn(start, end)
             contextChange?.invoke(chart.title, context())

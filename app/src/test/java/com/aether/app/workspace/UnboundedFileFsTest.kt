@@ -96,6 +96,24 @@ class UnboundedFileFsTest {
     }
 
     @Test
+    fun `walk outside root ignores ignored names in ancestor folders`() {
+        val root = tempRoot()
+        val parent = createTempDirectory("aether-build-parent").toFile()
+        val outsideDir = File(parent, "build/target").apply { mkdirs() }
+        try {
+            File(outsideDir, "keep.txt").writeText("b")
+            File(outsideDir, "node_modules/pkg.js").apply { parentFile.mkdirs(); writeText("junk") }
+
+            val names = UnboundedFileFs(root).walk(outsideDir.absolutePath).map { it.name }.toList()
+            assertTrue(names.contains("keep.txt"))
+            assertFalse(names.any { it == "pkg.js" || it == "node_modules" })
+        } finally {
+            root.deleteRecursively()
+            parent.deleteRecursively()
+        }
+    }
+
+    @Test
     fun `walk throws for missing path`() {
         val root = tempRoot()
         try {

@@ -57,11 +57,27 @@ reimplement them.
   no files. Both `FileFs.walk` and `UnboundedFileFs.walk` now relativize
   against the walked directory.
 - Re-ran the full suite: **2,597 tests, 0 failures, 0 errors**.
-- Rebuilt the debug APK: 152,657,523 bytes, SHA-256
-  `ac3c47a0db902ad783af3d7bf23ca3904c08c8904f9e88103960b238d308db80`,
-  v2 debug signature verified.
+- Rebuilt the debug APK after each code change. The final artifact is
+  164,403,605 bytes, SHA-256
+  `43eedc94dbd8bf0b964fa336b6832268fad2c2dd5d496372013bdd5752db3d15`,
+  v2 debug signature verified and `zipalign -c 4` clean.
+
+- Added a regression test for Full access walks whose ancestor folders carry
+  ignored names (`build`, `target`); the full suite is now 2,598 tests.
+- Fixed three translations that used an unescaped `80%` and passed the chart
+  count as a string to its `%s` format.
+- Audited every planned capability against its implementation and tests. The
+  result is `AURA_FEATURE_AUDIT.md`; no planned feature is missing.
+- Ran `:app:lintDebug` and triaged all 2,510 errors. The report is recorded in
+  `AURA_FEATURE_AUDIT.md`; most errors are a new Compose resource-read rule and
+  `NewApi` false positives.
+- Built the release variant with R8 and shrinkResources:
+  `app/build/outputs/apk/release/app-release.apk`, 113,021,358 bytes,
+  SHA-256 `0a1cb436a48fbcc0b4760ea5d1aed3d60bcd5e8e7191f4908120637256f2426e`.
+  It is signed with the debug key by the checked-in local-alpha config.
 
 ### Next actions
 
-1. Continue the feature audit and fix verified defects.
-2. Add regression coverage for the workspace-walk fix.
+1. Device or emulator verification of install, assistant role, wireless ADB
+   pairing, update installation and process-death resumption.
+2. Publish the local commits once the GitHub token has write access.

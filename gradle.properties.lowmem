@@ -1,0 +1,10 @@
+# Low-memory profile for small VMs (<= 8 GB RAM).
+#
+# Kept as a documented fallback: copy these values over the matching lines in
+# gradle.properties when building on a small machine. The checked-in
+# gradle.properties targets the 15 GB / 4-core AURA build VM, where a 1.5 GB
+# Kotlin daemon failed with "GC overhead limit exceeded" during codegen.
+org.gradle.jvmargs=-Xmx1536m -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8
+kotlin.daemon.jvmargs=-Xmx1536m
+org.gradle.parallel=false
+org.gradle.workers.max=1
